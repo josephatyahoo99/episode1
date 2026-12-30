@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBT shopping</title>
+<meta name="claude:search" content="A development preview of a website for EBT customers. Three large round buttons open job listings, Kroger coupons and Walmart groceries, all filled with sample data. People search jobs, save them, clip coupons, view sample barcodes that are not valid and build a shopping list with a running total. Bright yellow page with colorful bubbles and realistic grocery pictures.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--sun:#ffd447;--ink:#33102b;--tomato:#c7301f;--plum:#6a1f5c;--leaf:#1c6b3c;--paper:#fff;--soft:#5f4359;--c:var(--tomato)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);color-scheme:light;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.05;margin:0}
+p{margin:0;max-width:65ch}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.note{background:var(--ink);color:#fff;font-size:14px;padding-block:9px}
+header{padding-block:clamp(26px,5vw,52px) clamp(28px,5vw,56px);text-align:center}
+h1{font-size:clamp(44px,9vw,76px);font-weight:800}
+header p{margin:6px auto 0;font-size:18px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,36px);max-width:900px;margin:clamp(22px,4vw,38px) auto 0}
+nav a{aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(15px,3.2vw,28px)/1.05 "Baloo 2",sans-serif;transition:transform .18s;border:clamp(4px,1vw,9px) solid transparent}
+nav a svg{width:46%;height:auto;margin-bottom:4%}
+nav a:hover{transform:scale(1.03)}
+nav a[aria-current]{border-color:#fff}
+</style>
+<div class="note"><div class="in">Development preview. All jobs, prices and coupons are samples. This is not a government website and is not affiliated with Kroger or Walmart.</div></div>
+<header class="in">
+<h1>EBT shopping</h1>
+<p>Find work, clip coupons and plan groceries.</p>
+<nav aria-label="Sections">
+<a href="#jobs" style="--c:var(--tomato)"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M35 20V11q0-6 6-6h18q6 0 6 6v9" fill="none" stroke="#ffd447" stroke-width="7"/><rect x="8" y="18" width="84" height="56" rx="9" fill="#fff"/><path d="M8 42q42 20 84 0v23q0 9-9 9H17q-9 0-9-9z" fill="#f6cfc4"/><rect x="43" y="43" width="14" height="15" rx="3" fill="#33102b"/></svg>Job listings</a>
+<a href="#kroger" style="--c:var(--plum)"><svg viewBox="0 0 100 80" aria-hidden="true"><g transform="rotate(-9 50 40)"><path d="M6 14h88v17a9 9 0 0 0 0 18v17H6V49a9 9 0 0 0 0-18z" fill="#fff"/><path d="M66 18v44" stroke="#6a1f5c" stroke-width="3" stroke-dasharray="5 5"/><circle cx="29" cy="31" r="6" fill="none" stroke="#c7301f" stroke-width="5"/><circle cx="48" cy="50" r="6" fill="none" stroke="#c7301f" stroke-width="5"/><path d="M50 27 27 54" stroke="#c7301f" stroke-width="5" stroke-linecap="round"/></g></svg>Kroger</a>
+<a href="#walmart" style="--c:var(--leaf)"><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="36" cy="27" r="16" fill="#e8503a"/><path d="M36 13q1-8 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="52" y="6" width="22" height="40" rx="4" fill="#fff"/><path d="M52 20h22v10H52z" fill="#8fc7e8"/><path d="M8 36h84l-9 35q-1 5-7 5H24q-6 0-7-5z" fill="#ffd447"/><path d="M12 50h76M16 63h68M35 38l4 36M65 38l-4 36" stroke="#b98200" stroke-width="3"/></svg>Walmart</a>
+</nav>
+</header>
+
+<style>
+main{background:var(--paper);padding-block:clamp(30px,5vw,56px);min-height:60vh}
+section{scroll-margin-top:16px}
+h2{font-size:clamp(32px,5vw,46px);color:var(--c)}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.top p{color:var(--soft);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+input,select{min-height:46px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:0 12px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 190px}
+.sum{font-weight:700;background:var(--sun);padding:10px 16px;border-radius:8px}
+details{border-bottom:2px solid #ead9e6}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:22px}summary span{color:var(--soft)}
+summary b{font:700 20px/1.1 "Baloo 2",sans-serif;color:var(--tomato);text-align:right}
+summary .t{text-align:right}
+.more{padding:0 0 20px}.more ul{margin:8px 0 14px;padding-left:20px}
+.b{min-height:44px;border:2px solid var(--c);background:#fff;color:var(--c);border-radius:8px;padding:6px 16px;font-weight:700}
+.b[aria-pressed=true]{background:var(--c);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:30px 24px;margin-top:20px}
+.item{display:flex;flex-direction:column}
+.pic{background:var(--g);border-radius:8px;display:grid;place-items:center;padding:16px}
+.pic img{height:170px;width:auto;max-width:100%;object-fit:contain}
+.item h3{font-size:20px;margin-top:12px}.item small{font-size:14px;color:var(--soft)}
+.pr{margin:6px 0 10px;font-weight:700;font-size:18px}.pr s{font-weight:400;color:var(--soft);font-size:16px;margin-left:6px}
+.pr em{font-style:normal;display:block;color:var(--c);font-size:16px}
+.item .b{margin-top:auto}
+.none{padding:28px 0;font-weight:600}
+</style>
+<main><div class="in">
+<section id="jobs" style="--c:var(--tomato)">
+<div class="top"><div><h2>Job listings</h2><p>Sample openings for EBT constituents. Tap a job for details.</p></div><div class="sum" id="jobsum" aria-live="polite"></div></div>
+<div class="tools"><input id="jobq" type="search" placeholder="Search jobs or places" aria-label="Search jobs or places"><select id="jobt" aria-label="Job type"><option value="">All job types</option><option>Full time</option><option>Part time</option><option value="saved">Saved jobs</option></select></div>
+<div id="joblist"></div></section>
+<section id="kroger" style="--c:var(--plum)" hidden>
+<div class="top"><div><h2>Kroger coupons</h2><p>Sample coupons on foods that are generally EBT eligible. Pictures are computer-generated.</p></div><div class="sum" id="ksum" aria-live="polite"></div></div>
+<div class="tools"><input id="kq" type="search" placeholder="Search Kroger items" aria-label="Search Kroger items"><button class="b go" id="show">Show clipped coupons</button></div>
+<div class="grid" id="klist"></div></section>
+<section id="walmart" style="--c:var(--leaf)" hidden>
+<div class="top"><div><h2>Walmart groceries</h2><p>Sample prices on foods that are generally EBT eligible. Pictures are computer-generated.</p></div><div class="sum" id="wsum" aria-live="polite"></div></div>
+<div class="tools"><input id="wq" type="search" placeholder="Search Walmart items" aria-label="Search Walmart items"></div>
+<div class="grid" id="wlist"></div></section>
+</div></main>
+
+<style>
+.go{background:var(--c);color:#fff}
+dialog{width:min(560px,calc(100vw - 24px));max-height:88vh;border:0;border-radius:14px;padding:22px;color:var(--ink);background:#fff;--c:var(--plum)}
+dialog::backdrop{background:rgb(51 16 43/.72)}
+dialog h2{font-size:32px}.dt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.cp{border:2px dashed var(--plum);border-radius:10px;padding:14px;margin-top:16px}
+.cp h3{font-size:21px}.cp b{color:var(--plum)}
+.bar{position:relative;margin-top:10px}.bar svg{display:block;width:100%;height:84px}
+.bar span{position:absolute;inset:50% 0 auto;transform:translateY(-50%);background:var(--tomato);color:#fff;text-align:center;font-weight:700;padding:4px}
+.cp small{display:block;text-align:center;font-size:14px;margin-top:6px}
+footer{padding-block:34px 44px}footer h2{color:var(--ink);font-size:30px;margin-bottom:10px}
+footer p+p,footer .st{margin-top:10px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-block:20px!important}
+.st h3{font-size:20px;margin-bottom:4px}
+</style>
+<dialog id="dlg" aria-labelledby="dh"><div class="dt"><h2 id="dh">Clipped coupons</h2><button class="b" id="shut">Close</button></div><p>Demo only. These barcodes are not real and won’t scan at a register.</p><div id="cps"></div></dialog>
+<footer><div class="in"><h2>EBT rules in every state</h2>
+<p>This applies to shoppers in all 50 states, Washington, D.C., Guam and the U.S. Virgin Islands. SNAP food benefits on an EBT card cover most groceries. They don’t cover alcohol, tobacco, vitamins, hot prepared food or household supplies. Your state may restrict more, such as soda, energy drinks, candy or prepared desserts. The rules of the state where you shop decide what you can buy, and the store’s checkout has the final say. An item shown here is not a promise that it is eligible.</p>
+<div class="st">
+<div><h3>Extra limits have started</h3><p>Arkansas, Florida, Idaho, Indiana, Louisiana, Montana, North Dakota, Oklahoma, South Carolina, Texas, Utah, Virginia</p></div>
+<div><h3>Extra limits approved, not started</h3><p>Hawaii, Kansas, Missouri, Nevada, Ohio, Wyoming</p></div>
+<div><h3>Extra limits blocked in court</h3><p>Colorado, Iowa, Nebraska, Tennessee, West Virginia</p></div>
+</div>
+<p>States not listed follow the standard federal rules. List checked December 29, 2026. Court cases are ongoing and rules can change, so check with your state agency.</p>
+<p><a href="https://www.fna.usda.gov/snap/waivers/foodrestriction">See current state restrictions at USDA</a></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),usd=c=>'$'+(c/100).toFixed(2);
+// SAMPLE DATA: replace these arrays with real feeds later.
+const jobs=[
+['Grocery stock associate','Maple Street Market','Columbus, OH','Part time','$16.50/hr',['Evening and weekend shifts','Unload deliveries and fill shelves','No experience needed']],
+['Warehouse picker','Northline Distribution','Louisville, KY','Full time','$19.25/hr',['Monday to Friday, 7 am to 3:30 pm','Pick and pack orders with a scanner','Able to lift 40 pounds']],
+['School cafeteria assistant','Brookfield School District','Dayton, OH','Part time','$15.75/hr',['School days, 9 am to 2 pm','Prepare and serve student lunches','Food safety training provided']],
+['Home care aide','Gentle Hands Home Care','Atlanta, GA','Full time','$17.50/hr',['Flexible day shifts','Help clients with meals and daily routines','Paid certification training']],
+['Customer support agent','Clearpath Services','Remote','Full time','$18.00/hr',['Four weeks of paid training','Answer calls and chat messages','Computer and headset supplied']],
+['Delivery driver','QuickCrate Logistics','Nashville, TN','Full time','$20.00/hr',['Local routes, home every night','Company van provided','Valid driver’s license required']],
+['Front desk clerk','Riverbend Inn','Cincinnati, OH','Part time','$15.50/hr',['Three evening shifts a week','Check guests in and answer questions','Friendly phone manner']],
+['Childcare assistant','Little Acorns Center','Indianapolis, IN','Part time','$16.00/hr',['Weekday afternoons','Support the lead teacher with ages 2 to 5','Background check required']],
+['Maintenance helper','Oakview Apartments','Memphis, TN','Full time','$18.75/hr',['Monday to Friday day shift','Painting, cleaning and small repairs','Learn on the job']],
+['Bakery production worker','Sunrise Bread Company','Detroit, MI','Full time','$17.25/hr',['Early shift, 5 am to 1 pm','Mix, bake and package bread','Paid breaks and free bread']]
+];
+// id, name, size, price in cents, coupon in cents, picture file in img/, background
+const kroger=[
+['k1', 'Whole milk', '1 gallon', 349, 75, 'whole-milk', '#cfe6f5'],
+['k2', 'Large eggs', '12 count', 329, 60, 'egg', '#fbe3b5'],
+['k9', 'White bread', '20 oz loaf', 279, 50, 'shokupan', '#f7d6c2'],
+['k10', 'Strawberries', '1 lb pack', 349, 100, 'strawberry', '#d5ecc9'],
+['k5', 'Chicken breast', '2 lb pack', 798, 200, 'chicken-breast', '#cfe6f5'],
+['k11', 'Lima beans', '15 oz can', 119, 25, 'canned-lima-beans', '#e5d6f0'],
+['k12', 'Linguine pasta', '16 oz pack', 149, 30, 'linguine', '#f8d3d8'],
+['k13', 'Colby jack cheese', '8 oz block', 269, 50, 'colby-jack-cheese', '#cfe6f5']];
+const walmart=[
+['w1', 'Bananas', '2 lb bunch', 116, 0, 'banana', '#d5ecc9'],
+['w9', 'Ground beef', '1 lb pack', 597, 0, 'ground-beef', '#cfe6f5'],
+['w5', 'Canned tomatoes', '14.5 oz can', 96, 0, 'canned-tomatoes', '#fbe3b5'],
+['w10', 'White rice', '2 lb bag', 184, 0, 'cooked-white-rice', '#e5d6f0'],
+['w11', 'Potatoes', '5 lb bag', 347, 0, 'potato', '#f7d6c2'],
+['w12', 'Sliced ham', '9 oz pack', 394, 0, 'ham-slices', '#cfe6f5'],
+['w13', 'Broccoli', '1 lb crown', 168, 0, 'broccoli-crown', '#fbe3b5'],
+['w14', 'Clementines', '3 lb bag', 428, 0, 'clementine', '#d5ecc9']];
+let S={on:{},jobq:'',jobt:'',kq:'',wq:''};
+try{S.on=JSON.parse(localStorage.getItem('ebt-saved'))||{}}catch(e){}
+const btn=(id,off,on,name)=>`<button class="b" id="b-${id}" data-id="${id}" aria-pressed="${!!S.on[id]}" aria-label="${S.on[id]?on:off}: ${name}">${S.on[id]?on:off}</button>`;
+const none='<p class="none">Nothing matches. Clear the search to see everything.</p>';
+function drawJobs(){
+ const open=new Set([...document.querySelectorAll('#joblist details[open]')].map(d=>d.dataset.j));
+ const q=S.jobq.trim().toLowerCase(),r=jobs.map((j,i)=>[...j,'j'+i]).filter(j=>j.slice(0,3).join(' ').toLowerCase().includes(q)&&(!S.jobt||(S.jobt==='saved'?S.on[j[6]]:j[3]===S.jobt)));
+ $('jobsum').textContent=r.length+(r.length===1?' job':' jobs');
+ $('joblist').innerHTML=r.map(j=>`<details data-j="${j[6]}"${open.has(j[6])?' open':''}><summary><h3>${j[0]}</h3><b>${j[4]}</b><span>${j[1]}, ${j[2]}</span><span class="t">${j[3]}</span></summary><div class="more"><ul>${j[5].map(x=>`<li>${x}</li>`).join('')}</ul>${btn(j[6],'Save job','Saved',j[0])}</div></details>`).join('')||(S.jobt==='saved'?'<p class="none">No saved jobs here yet. Open a job and choose Save job.</p>':none);
+}
+function drawItems(list,box,q,off,on){
+ $(box).innerHTML=list.filter(p=>p[1].toLowerCase().includes(q.trim().toLowerCase())).map(([id,n,z,p,c,a,g])=>`<article class="item"><div class="pic" style="--g:${g}"><img src="img/${a}.webp" alt="" width="420" height="420"></div><h3>${n}</h3><small>${z}</small><p class="pr">${usd(p-c)}${c?`<s>${usd(p)}</s><em>Save ${usd(c)} with coupon</em>`:''}</p>${btn(id,off,on,n)}</article>`).join('')||none;
+}
+function draw(){
+ drawJobs();
+ drawItems(kroger,'klist',S.kq,'Clip coupon','Clipped');
+ drawItems(walmart,'wlist',S.wq,'Add to list','On your list');
+ const k=kroger.filter(p=>S.on[p[0]]),w=walmart.filter(p=>S.on[p[0]]);
+ $('ksum').textContent=`${k.length} clipped, ${usd(k.reduce((a,p)=>a+p[4],0))} saved`;
+ $('wsum').textContent=`${w.length} on list, ${usd(w.reduce((a,p)=>a+p[3],0))} total`;
+}
+function route(){
+ const v=['jobs','kroger','walmart'].includes(location.hash.slice(1))?location.hash.slice(1):'jobs';
+ for(const s of document.querySelectorAll('section'))s.hidden=s.id!==v;
+ for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ return v;
+}
+// Decorative bars only: they follow no real barcode format, so nothing can scan them.
+const bars=id=>{let s=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7),x=4,o='';while(x<292){s=(s*1103+12345)%65536;const w=1+s%4;o+=`<rect x="${x}" width="${w}" height="84"/>`;x+=w+1+(s>>4)%4}return `<svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true">${o}</svg>`};
+$('show').addEventListener('click',()=>{
+ const k=kroger.filter(p=>S.on[p[0]]);
+ $('cps').innerHTML=k.map(p=>`<div class="cp"><h3>${p[1]}</h3><b>Save ${usd(p[4])}</b> on ${p[2]}<div class="bar">${bars(p[0])}<span>Sample, not valid</span></div><small>Demo coupon ${p[0].toUpperCase()}</small></div>`).join('')||'<p class="none">No coupons clipped yet. Close this and choose Clip coupon on an item.</p>';
+ $('dlg').showModal();$('dlg').scrollTop=0;
+});
+$('shut').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const go=v=>{for(const s of document.querySelectorAll('section'))s.hidden=s.id!==v;$(v).scrollIntoView()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');if(!b)return;
+ const id=b.dataset.id;S.on[id]?delete S.on[id]:S.on[id]=1;
+ try{localStorage.setItem('ebt-saved',JSON.stringify(S.on))}catch(e){}
+ draw();$('b-'+id)?.focus({preventScroll:true});
+});
+for(const i of['jobq','jobt','kq','wq'])$(i).addEventListener('input',e=>{S[i]=e.target.value;draw()});
+addEventListener('hashchange',()=>go(route()));
+const start=d=>{if(d&&d.on)S={...S,...d};for(const i of['jobq','jobt','kq','wq'])$(i).value=S[i];draw();route()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+start(hot?.data);
+hot?.ready?.(start);
+}
+</script></body></html>
